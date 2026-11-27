@@ -1015,14 +1015,12 @@ const BTG = [
   {r:"Russian River Valley", wine:"CHEV Chardonnay 2022 · featured glass", price:20, g:"Chardonnay"}
 ];
 const TM = [
-  {r:"Champagne", course:"Snacks", wine:"Billecart-Salmon Blanc de Blancs Brut NV", g:"Chardonnay", dish:"bluefin tuna belly, spiny lobster empanada, Willoughby cheese & jamón"},
-  {r:"Russian River Valley", course:"1st course", wine:"CHEV Chardonnay, Russian River Valley 2022", g:"Chardonnay", dish:"Badger Flame beets, honey nut ajo blanco"},
-  {r:"Wachau · Kamptal · Wagram", course:"2nd course", wine:"Alzinger ‘Dürnstein’ Grüner Veltliner, Wachau 2025", g:"Grüner Veltliner", dish:"mussel radiatore, spicy peanut curry"},
-  {r:"Wachau · Kamptal · Wagram", course:"3rd course", wine:"Diwald ‘Von Löss’ Zweigelt, Wagram 2023", g:"Zweigelt", dish:"black cod, bacon marmalade"},
-  {r:"Sicily", course:"4th course", wine:"Graci ‘Etna Rosso’, Sicilia 2024", g:"Nerello Mascalese", dish:"roast Sonoma squab, Meyer lemon, muhammara"},
-  // optional: when the 4th course is the ribeye instead of the squab
-  {r:"Northern Rhône", course:"4th course", alt:true, talk:"4th course · ribeye", wine:"Alain Graillot Crozes-Hermitage 2023", g:"Syrah", dish:"ribeye, in place of the squab"},
-  {r:"Sicily", course:"5th course", wine:"Arianna Occhipinti ‘SP68’ Bianco, Sicilia 2024", g:"Zibibbo", dish:"coconut & pineapple cake, milk tea cremeux, toasted coconut"}
+  {r:"Anderson Valley", course:"Snacks", wine:"Schramsberg Blanc de Blancs, Anderson Valley 2023", g:"Chardonnay", dish:"tuna roll, spiny lobster empanada, Willoughby & coppa gnocco fritto"},
+  {r:"Sicily", course:"1st course", wine:"Calabretta Carricante, Terre Siciliane 2025", g:"Carricante", dish:"mushroom: maitake, porcini, black truffle, cured yolk"},
+  {r:"Wachau · Kamptal · Wagram", course:"2nd course", wine:"Alzinger ‘Dürnstein’ Grüner Veltliner, Wachau 2025", g:"Grüner Veltliner", dish:"mussel radiatore, spicy peanut curry, fried potato"},
+  {r:"Wachau · Kamptal · Wagram", course:"3rd course", wine:"Diwald ‘Von Löss’ Zweigelt, Wagram 2023", g:"Zweigelt", dish:"black cod, Dungeness crab stuffed onion, dirty rice, bacon"},
+  {r:"Northern Rhône", course:"4th course", wine:"Philippe Pacalet Cornas 2021", g:"Syrah", dish:"lamb saddle, ricotta caramelle pasta, kohlrabi, mint"},
+  {r:"Madeira", course:"5th course", wine:"Rare Wine Co. ‘Boston’ Bual Madeira, 10-year Historic Series", g:"Bual (Boal)", dish:"coconut & pineapple cake, milk tea cremeux, toasted coconut"}
 ];
 // where each country's name sits on the globe
 const LAB = {"250":[2.5,46.6],"380":[12.6,42.6],"724":[-3.7,40],"620":[-8,39.7],"276":[10.4,51.2],"040":[14.4,47.6],"840":[-94,37],"032":[-65.5,-35],"554":[172,-42.5]};
@@ -1866,7 +1864,7 @@ let quiz = null;   // {deck, qs, i, score, answered, ok, pick, missed, done}; de
 const QUIZ_LEN = 10;
 const DECKS = {
   btg:{ name:"Wines by the glass", sub:`${BTG.length} pours · guest requests, food pairings, how to describe each glass` },
-  tm: { name:"Tasting menu pairings", sub:`${new Set(TM.map(t => t.course)).size} courses + ribeye option · what’s poured when, how to introduce it, why it works` }
+  tm: { name:"Tasting menu pairings", sub:`${new Set(TM.map(t => t.course)).size} courses · what’s poured when, how to introduce it, why it works` }
 };
 
 // Table talk for every glass: style tags (for "a guest asks…" and "pair it" questions) and what to say.
@@ -1901,27 +1899,24 @@ const TALK = [
 ];
 // Tasting menu: how to introduce each pour, why it works with the course, and two tempting wrong reasons.
 const TM_TALK = {
-  "Snacks":     { line:"Billecart-Salmon Blanc de Blancs Champagne: all Chardonnay, from a family house founded in 1818. Crisp, chalky and fine-bubbled, to wake up the palate.",
-                  why:"Bubbles and high acidity cut through the fatty tuna belly and the fried empanada, and lift the salty jamón and cheese.",
-                  wrong:["Its gentle sweetness balances the richness of the tuna belly, and the soft bubbles calm the salty jamón.", "Firm tannin stands up to the cheese and the fried bites, so rich snacks don’t overwhelm it."] },
-  "1st course": { line:"Russian River Valley Chardonnay from just down the road: ripe, round and creamy, with fresh acidity from the morning fog.",
-                  why:"Its creamy texture matches the nutty ajo blanco and squash, and its acidity picks up the finger lime.",
-                  wrong:["Its firm, grippy tannin cuts through the sweetness of the roasted beets and the honey in the ajo blanco.", "Its bubbles scrub the palate between bites, which keeps the earthy beets from tasting heavy."] },
+  "Snacks":     { line:"Schramsberg Blanc de Blancs: all Chardonnay, from the Calistoga house that made California’s first Blanc de Blancs in 1965. This one is from cool Anderson Valley in Mendocino: green apple, lemon and fine bubbles to wake up the palate.",
+                  why:"Bubbles and high acidity cut through the fried empanada and gnocco fritto, and lift the salty coppa, the cheese and the tuna.",
+                  wrong:["Its gentle sweetness balances the richness of the tuna, and the soft bubbles calm the salty coppa.", "Firm tannin stands up to the cheese and the fried bites, so rich snacks don’t overwhelm it."] },
+  "1st course": { line:"Carricante, Mount Etna’s native white grape, from the Calabretta family on the volcano’s north slope: lemon, wet stone and a salty, mineral finish.",
+                  why:"Its bright acidity and salty, stony edge cut the rich cured yolk and lift the earthy mushrooms and truffle, with no oak to bury them.",
+                  wrong:["Heavy new oak and a buttery texture match the black truffle, and its sweetness tames the earthy mushrooms.", "Firm tannin grips the meaty maitake and porcini, the same way a big red works with steak."] },
   "2nd course": { line:"Grüner Veltliner from Alzinger in the Wachau, Austria’s Danube valley: crisp lime and white pepper.",
                   why:"Crisp acidity and white pepper cut the rich peanut curry, with no oak or tannin to clash with the spice.",
                   wrong:["Heavy, toasty oak and a rich, buttery texture match the richness of the peanut curry and the radiatore.", "A little sweetness tames the heat of the curry, so the spice doesn’t overwhelm the mussels."] },
   "3rd course": { line:"A red with fish: Zweigelt, Austria’s signature red grape, from Diwald in the Wagram. Bright cherry, a little pepper, very light tannin.",
-                  why:"Low tannin won’t taste metallic with the fish, and juicy cherry and spice pick up the bacon marmalade.",
+                  why:"Low tannin won’t taste metallic with the fish, and juicy cherry and spice pick up the bacon and the dirty rice.",
                   wrong:["Big, firm Cabernet-style tannin balances the richness of the black cod and stands up to the bacon.", "Any red works with fish as long as it’s served cold, because chilling hides the tannin."] },
-  "4th course · ribeye": { line:"Alain Graillot’s Crozes-Hermitage, from one of the appellation’s benchmark estates: Northern Rhône Syrah with black pepper, olive and dark berries, and a smoky, savory edge.",
-                  why:"Syrah’s dark fruit, pepper and firm tannin stand up to the char and fat of the ribeye, and its smoky edge echoes the grill.",
-                  wrong:["Its gentle sweetness balances the salt and pepper crust on the ribeye and softens the char.", "It’s a light, low-tannin red, so it stays out of the way and lets the steak do all the talking."] },
-  "4th course": { line:"Etna Rosso from Alberto Graci, on the north slope of Mount Etna: Nerello Mascalese grown on black volcanic soil. Red cherry, wild strawberry and a smoky edge, like Pinot Noir from a volcano.",
-                  why:"Bright red fruit and fresh acidity match the rich, gamey squab and the Meyer lemon, and its smoky, savory edge picks up the roasted peppers in the muhammara.",
-                  wrong:["It’s a big, oaky Cabernet-style red, and heavy tannin is exactly what a small game bird needs.", "Its residual sweetness balances the smoky spice of the muhammara and the tart Meyer lemon."] },
-  "5th course": { line:"A dry white with dessert: Arianna Occhipinti’s ‘SP68’ Bianco, mostly Zibibbo (Muscat of Alexandria) from Vittoria in southern Sicily. It smells sweet, all orange blossom and apricot, but finishes dry and fresh.",
-                  why:"Zibibbo’s floral, tropical perfume echoes the pineapple and coconut, and its fresh acidity and dry finish keep the cake and cremeux from feeling heavy.",
-                  wrong:["It’s a late-harvest dessert wine, so its syrupy sweetness matches the sugar in the cake.", "Firm tannin and dark fruit stand up to the toasted coconut and the rich milk tea cremeux."] }
+  "4th course": { line:"Cornas from Philippe Pacalet: 100% Syrah from the steep granite hills of the Northern Rhône, made the hands-off, natural way. Blackberry, black olive, violet and cracked pepper.",
+                  why:"Syrah’s dark fruit, black pepper and firm tannin stand up to the rich lamb, and its savory olive and herbal edge picks up the mint.",
+                  wrong:["Its gentle sweetness softens the gamey lamb and balances the fresh mint.", "It’s a light, low-tannin red, so it stays out of the way of the lamb and the ricotta pasta."] },
+  "5th course": { line:"To finish, Madeira: a 10-year Bual from The Rare Wine Co.’s Historic Series, named ‘Boston’ after the colonial city that loved it. Medium-sweet, with caramel, toasted nuts and dried fruit, and a tangy finish.",
+                  why:"Bual’s caramel, toffee and nutty notes echo the toasted coconut and milk tea, it’s as sweet as the cake so it doesn’t taste thin, and its tangy acidity keeps it from feeling heavy.",
+                  wrong:["It’s a bone-dry white, so its crisp acidity scrubs the sugar off the palate after each bite.", "Its bubbles and light body lift the cake, the way Champagne does with a wedding cake."] }
 };
 // Wine card for every pour: two fun facts about the winery, then three tasting notes in deductive-tasting order
 // (fruit, beyond fruit, palate). A fact starting with "?" hasn't been confirmed yet and shows a "check" tag.
@@ -2025,6 +2020,18 @@ const NOTES = [
   ["Occhipinti", ["Arianna Occhipinti founded her winery in 2004, at 22. Her uncle Giusto co-founded COS, Vittoria’s pioneering natural winery, just up the road.",
                   "‘SP68’ is named for Strada Provinciale 68, the country road her home vineyards sit on near Vittoria."],
                  ["Apricot, white peach, orange peel", "Orange blossom, sage, a little sea salt", "Dry, light-bodied, fresh acidity, a light grip from the grape skins"]],
+  ["Schramsberg", ["Jack and Jamie Davies revived the abandoned 1862 Schramsberg estate on Diamond Mountain in Calistoga in 1965, and made California’s first commercial Blanc de Blancs that same year.",
+                   "In 1972 President Nixon served Schramsberg Blanc de Blancs at the ‘Toast to Peace’ banquet in Beijing."],
+                  ["Green apple, lemon", "Brioche, toasted almond", "Dry, crisp, fine bubbles"]],
+  ["Calabretta", ["?The Calabretta family farms old vines around Randazzo, on the north slope of Etna, and is famous for patience: they often release wines years after their neighbors.",
+                  "Carricante is Etna’s own white grape and grows almost nowhere else. On the volcano it makes lean, salty, lemony whites that age like Riesling."],
+                 ["Lemon, green apple", "Wet stone, fennel, sea salt", "Dry, light-bodied, high acidity, saline finish"]],
+  ["Pacalet", ["Philippe Pacalet is the nephew of Beaujolais natural-wine pioneer Marcel Lapierre, and spent a decade making the wine at Domaine Prieuré-Roch before starting his own label in 2001.",
+               "He’s a Burgundy producer who also makes a little Cornas and Côte-Rôtie the same way: whole bunches, native yeast and very little sulfur."],
+              ["Blackberry, black cherry", "Black olive, violet, cracked pepper", "Medium-to-full body, fresh acidity, firm but fine tannin"]],
+  ["Rare Wine Co", ["?The Rare Wine Co.’s Historic Series is made with the Barbeito family on Madeira. Each wine is named for an American city that drank Madeira in colonial days: Boston, Charleston, New York, Savannah.",
+                    "Madeira is heated and oxidized on purpose while it ages, so it’s nearly indestructible: an open bottle keeps for months."],
+                   ["Dried fig, orange marmalade", "Caramel, toffee, walnut, coffee", "Medium-sweet, rich, tangy acidity, fortified"]],
   ["La Spinetta", ["The Rivetti family started La Spinetta with Moscato in 1977, years before they made a single Barbaresco.",
                    "‘Bricco Quaglia’ means ‘quail hill’, the vineyard the wine comes from."],
                   ["Peach, apricot", "Orange blossom, sage", "Gently sweet, frizzante, about 5% alcohol"]]
@@ -2035,7 +2042,8 @@ const PLACE = { "Iron Horse":"Green Valley, Russian River Valley", "Hiedler":"Ka
   "Rocher des Violettes":"Montlouis-sur-Loire, Touraine", "Bedrock":"Sonoma County", "Aureole":"Calistoga, Napa Valley", "Grésy":"Barbaresco, Piedmont",
   "Poliziano":"Montepulciano, Tuscany", "Lassègue":"Saint-Émilion, Bordeaux", "Bachelet-Monnot":"Côte d’Or, Burgundy", "J.J. Prüm":"Mosel, Germany",
   "Alzinger":"the Wachau, Austria", "Diwald":"the Wagram, Austria", "Domaine Anita":"Moulin-à-Vent, Beaujolais", "Graillot":"Crozes-Hermitage, Northern Rhône", "La Spinetta":"Asti, Piedmont",
-  "Graci":"Mount Etna, Sicily", "Occhipinti":"Vittoria, southeast Sicily" };
+  "Graci":"Mount Etna, Sicily", "Occhipinti":"Vittoria, southeast Sicily",
+  "Schramsberg":"Anderson Valley, Mendocino (made in Calistoga)", "Calabretta":"Mount Etna, Sicily", "Pacalet":"Cornas, Northern Rhône", "Rare Wine Co":"the island of Madeira, Portugal" };
 const placeOf = w => { const k = Object.keys(PLACE).find(k => w.includes(k)); return k ? PLACE[k] : null; };
 // a grape question's tempting wrong answer, where the label invites the mix-up
 const TRAP = { "Poliziano":"Montepulciano" };
@@ -2122,7 +2130,7 @@ function btgQuestion(kind, used, seen){
   return null;
 }
 function tmQuestion(kind, t){
-  const twin = TM.some(o => o !== t && o.course === t.course);   // the 4th course has a squab and a ribeye version
+  const twin = TM.some(o => o !== t && o.course === t.course);   // true if a course ever has two pairing options
   const c = (twin ? `${t.course} (${t.alt ? "ribeye option" : t.dish.split(",")[0]})` : t.course).toLowerCase(), short = shortWine(t.wine), base = { r:regionByName.get(t.r), wine:t.wine, line:t.line, place:placeOf(t.wine) };
   const others = TM.filter(o => o !== t);
   if (kind === "course") return { ...base, type:"mc", prompt:`Which wine is poured with the <b>${esc(c)}</b>${twin ? "" : ` (${esc(t.dish)})`}?`, choices:choicesOf(short, TM.map(o => shortWine(o.wine))) };
