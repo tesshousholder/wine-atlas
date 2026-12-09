@@ -1,5 +1,5 @@
 // offline cache for the Wine Atlas app; the version changes whenever any file does
-const CACHE = "atlas-9657404bce";
+const CACHE = "atlas-624a6cfb8a";
 const FILES = ["./", "index.html", "manifest.webmanifest", "lib/d3.min.js", "lib/lakes-50m.js", "lib/rivers-50m.js", "lib/terrain-250-0.js", "lib/topojson.min.js", "lib/world-110m.js", "lib/world-50m.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
